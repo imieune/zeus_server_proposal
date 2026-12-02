@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>스펙업 러브하우스 기획안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  --ink:#14213D; --body:#4A5568; --muted:#6B7689; --paper:#FFFFFF; --bg:#EEF2F8; --line:#DDE3EC;
+  --blue:#1F5BD6; --blue-soft:#EAF1FE; --orange:#C2570C; --orange-soft:#FDF0E6; --green:#1E7A4C; --green-soft:#E6F4EC;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans KR',-apple-system,'Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding:0 16px 64px}
+nav{position:sticky;top:0;z-index:10;background:rgba(238,242,248,.95);backdrop-filter:blur(6px);padding:12px 0;margin-bottom:8px}
+nav ul{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+nav a{display:block;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+nav a:hover{border-color:var(--blue);color:var(--blue)}
+
+.page{max-width:1000px;margin:24px auto 0;background:var(--paper);border-radius:16px;box-shadow:0 4px 16px rgba(20,33,61,.08);overflow:hidden;scroll-margin-top:64px}
+.page-head{display:flex;align-items:baseline;gap:14px;padding:28px 40px 0}
+.page-no{font-size:13px;font-weight:900;color:#fff;background:var(--blue);border-radius:8px;padding:4px 10px}
+.page-head h2{font-size:24px;font-weight:900}
+.page-body{padding:20px 40px 36px}
+.page-foot{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding:12px 40px}
+
+header.cover{background:linear-gradient(135deg,#0F172A 0%,#1E3A8A 100%);color:#fff;padding:56px 40px}
+.badge{display:inline-block;background:rgba(255,255,255,.16);font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;margin-bottom:16px}
+header.cover h1{font-size:44px;font-weight:900;letter-spacing:-.02em;line-height:1.2}
+header.cover p.sub{font-size:18px;color:#CBD5E1;margin-top:12px}
+header.cover p.sub b{color:#93C5FD}
+header.cover .meta{margin-top:28px;font-size:14px;color:#93C5FD;font-weight:500}
+
+.lead{font-size:18px;font-weight:700;margin-bottom:20px}
+.hl{color:var(--blue);font-weight:700}
+.warn{color:var(--orange);font-weight:700}
+.good{color:var(--green);font-weight:700}
+.small{font-size:13px;color:var(--muted)}
+
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:760px){.g2,.g3,.g4,.g5{grid-template-columns:1fr}}
+
+.card{border:1.5px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff;display:flex;flex-direction:column}
+.card.key{background:var(--blue-soft);border-color:var(--blue)}
+.card.risk{background:var(--orange-soft);border-color:var(--orange)}
+.card.ok{background:var(--green-soft);border-color:var(--green)}
+.card.muted{border-style:dashed;background:#FAFBFC}
+.card h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.card p{font-size:14px;color:var(--body)}
+.card p b{color:var(--ink)}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue);margin-bottom:10px}
+.tag.o{background:var(--orange-soft);color:var(--orange)}
+.tag.g{background:var(--green-soft);color:var(--green)}
+.tag.n{background:var(--bg);color:var(--ink)}
+.big{font-size:28px;font-weight:900;color:var(--blue);line-height:1.2;margin-bottom:4px}
+.big.o{color:var(--orange)}
+.label{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:8px}
+.result{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:13px;font-weight:700;color:var(--blue)}
+.result.o{color:var(--orange)}
+.num{width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+
+.banner{background:var(--ink);color:#fff;border-radius:12px;padding:14px 20px;font-size:15px;font-weight:700;margin-top:16px}
+.banner .hl{color:#93C5FD}
+.arrow{display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--blue);font-weight:900}
+.flow{display:grid;grid-template-columns:1fr 1fr auto 1fr;gap:16px}
+@media(max-width:760px){.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}}
+
+.sub-h{font-size:17px;font-weight:900;margin:28px 0 12px;display:flex;align-items:center;gap:8px}
+.sub-h:before{content:"";width:4px;height:18px;background:var(--blue);border-radius:2px}
+.sub-h:first-child{margin-top:0}
+
+.gauge{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;text-align:center}
+.gauge .val{font-size:22px;font-weight:900;margin-bottom:8px}
+.gauge .bar{height:44px;border-radius:10px;background:var(--blue-soft);border:2px solid var(--blue);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px;margin-bottom:8px}
+.gauge .bar.base{background:var(--orange-soft);border-color:var(--orange)}
+.gauge .bar.max{background:#C9DBFB;border-width:3px}
+.gauge p{font-size:13px;color:var(--body)}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--ink);color:#fff;text-align:left;padding:10px 14px;font-size:13px}
+td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+td b{color:var(--ink)}
+
+ul.check{list-style:none}
+ul.check li{font-size:14px;color:var(--body);padding:6px 0;border-bottom:1px dashed var(--line)}
+ul.check li:last-child{border-bottom:none}
+.pill{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:6px}
+.pill.req{background:var(--blue-soft);color:var(--blue)}
+.pill.pt{background:var(--green-soft);color:var(--green)}
+
+.sched{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sched .next{grid-column:4}
+.sched .note{grid-column:1 / span 3;align-self:center;text-align:right;font-size:14px;font-weight:700;color:var(--blue)}
+@media(max-width:760px){.sched{grid-template-columns:1fr}.sched .next,.sched .note{grid-column:auto;text-align:left}}
+
+.approve{background:var(--ink);color:#fff}
+.approve .page-head h2{color:#fff}
+.approve ol{padding-left:22px}
+.approve li{font-size:16px;color:#E4EAF5;margin-bottom:12px}
+.approve li b{color:#fff}
+.approve li .hl{color:#93C5FD}
+.approve .page-foot{border-top-color:rgba(255,255,255,.15);color:#93A4C3}
+
+
+.doc{max-width:1000px;margin:24px auto 0;background:#fff;border-radius:16px;box-shadow:0 4px 16px rgba(20,33,61,.08);overflow:hidden}
+.doc .page{display:none;max-width:none;margin:0;border-radius:0;box-shadow:none}
+.doc .page.active{display:block}
+.tabs{display:flex;gap:4px;margin:32px -8px -56px;overflow-x:auto;padding:0 8px}
+.tabs a{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:14px;font-weight:700;color:#CBD5E1;text-decoration:none;padding:12px 14px;border-bottom:3px solid transparent}
+.tabs a .t-no{font-size:12px;font-weight:900;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.15);display:inline-flex;align-items:center;justify-content:center}
+.tabs a:hover{color:#fff}
+.tabs a.on{color:#fff;border-bottom-color:#93C5FD}
+.tabs a.on .t-no{background:#93C5FD;color:#0F172A}
+header.cover{padding:48px 40px 56px}
+.pager{display:flex;justify-content:space-between;align-items:center;padding:16px 40px;border-top:1px solid var(--line);background:#FAFBFC}
+.pager button{font:inherit;font-size:14px;font-weight:700;color:var(--blue);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 18px;cursor:pointer}
+.pager button:disabled{color:#B6BFCC;cursor:default}
+.pager span{font-size:13px;color:var(--muted);font-weight:700}
+.doc-foot{text-align:center;font-size:12px;color:var(--muted);padding:14px;border-top:1px solid var(--line)}
+@media print{.doc .page{display:block!important}.tabs,.pager{display:none}.doc{box-shadow:none;margin:0;border-radius:0}}
+
+
+.approve-box{background:var(--ink);color:#fff;border-radius:12px;padding:24px 28px}
+.approve-box ol{padding-left:22px}
+.approve-box li{font-size:16px;color:#E4EAF5;margin-bottom:12px}
+.approve-box li b{color:#fff}
+.approve-box .hl{color:#93C5FD}
+
+
+.gauge{gap:24px!important}
+.gauge .bar{margin-bottom:10px}
+ul.notes{list-style:none;margin-top:28px;border-top:1px solid var(--line)}
+ul.notes li{font-size:14px;color:var(--body);padding:10px 0 10px 18px;border-bottom:1px solid var(--line);position:relative}
+ul.notes li:before{content:"";position:absolute;left:2px;top:19px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+ul.notes li b{color:var(--ink)}
+.page-body .sub-h{margin-top:48px;padding-top:28px;border-top:2px solid var(--bg)}
+.page-body .sub-h:first-child{margin-top:0;padding-top:0;border-top:none}
+.chk-title{font-size:15px;font-weight:900;color:var(--ink);margin:20px 0 6px}
+ul.chk{list-style:none}
+ul.chk li{padding:8px 0;border-bottom:1px dashed var(--line)}
+ul.chk label{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink);cursor:pointer}
+ul.chk input{width:18px;height:18px;margin-top:3px;accent-color:var(--blue);flex:none}
+
+
+.gline{display:flex;height:64px;border-radius:12px;overflow:hidden;margin-top:8px}
+.gseg{display:flex;flex-direction:column;justify-content:center;padding:0 14px;font-size:12px;color:var(--body)}
+.gseg b{font-size:17px;color:var(--ink)}
+.gseg.base{background:var(--orange-soft);border:2px solid var(--orange);border-radius:12px 0 0 12px}
+.gseg.match{background:var(--blue-soft);border:2px solid var(--blue);border-left:none}
+.gseg.goal{background:repeating-linear-gradient(135deg,#F6F8FB 0 8px,#EEF2F8 8px 16px);border:2px dashed #B6BFCC;border-left:none;border-radius:0 12px 12px 0}
+.gscale{position:relative;height:22px;margin-top:6px;font-size:12px;color:var(--muted);font-weight:700}
+.gscale span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.gscale span:first-child{transform:none;left:0}
+.gscale span:last-child{transform:translateX(-100%)}
+.card table{font-size:13px;margin-top:6px}
+.card th{font-size:12px;padding:7px 10px}
+.card td{padding:7px 10px}
+
+svg text{font-family:'Noto Sans KR',-apple-system,'Malgun Gothic',sans-serif}
+
+@media print{
+  body{background:#fff;padding:0}
+  nav{display:none}
+  .page{box-shadow:none;border-radius:0;margin:0;page-break-after:always;break-after:page}
+  .approve{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  header.cover,.banner,th,.card,.tag,.num,.gauge .bar,.page-no{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="doc">
+<header class="cover">
+<div class="badge">아이템매니아 X 인플루언서 상시 제휴 프로모션</div>
+<h1>스펙업 러브하우스 기획안</h1>
+<p class="sub">시청자 거래가 쌓일수록 당첨자의 스펙업 예산이 커지는 <b>BJ 라이브 이벤트</b></p>
+<div class="meta">마케팅팀 강은혜 · 2026.12</div>
+<div class="tabs" role="tablist"><a href="#summary" role="tab" data-tab="summary"><span class="t-no">1</span>요약</a><a href="#compose" role="tab" data-tab="compose"><span class="t-no">2</span>구성</a><a href="#operate" role="tab" data-tab="operate"><span class="t-no">3</span>운영</a><a href="#budget" role="tab" data-tab="budget"><span class="t-no">4</span>예산 · 성과</a><a href="#check" role="tab" data-tab="check"><span class="t-no">5</span>일정 · 확인</a></div>
+</header>
+
+
+<section class="page" id="summary">
+<div class="page-head"><span class="page-no">01</span><h2>요약</h2></div>
+<div class="page-body">
+<div class="sub-h">이벤트 개요</div>
+<p class="lead">게임 이벤트마다, BJ 라이브로 <span class="hl">거래 과정을 보여준다</span></p>
+<div class="grid g2">
+<div class="card"><span class="tag">목적</span><div class="big">거래 전환</div><p>배너 노출을 넘어, BJ가 매니아에서 실제로 사는 과정을 보여주고 <b>신규가입·거래</b>를 만듭니다.</p></div>
+<div class="card"><span class="tag">운영</span><div class="big">매달 1회차</div><p>회차당 <b>4주</b>. 게임·BJ는 고정하지 않고, 그달 <b>선정 기준을 충족한 이벤트</b>로 편성합니다.</p></div>
+<div class="card"><span class="tag">참여</span><div class="big">로그인 응모</div><p>매니아 회원이 응모하고, 해당 게임 <b>거래를 완료할 때마다 응모권이 추가</b>됩니다. 라이브에서 공개 추첨합니다.</p></div>
+<div class="card key"><span class="tag">예산</span><div class="big">최대 1,000만 원</div><p>기본 200만 원 + <b>응모자 거래로 번 수수료만큼 추가</b>. 거래가 적으면 쌓인 만큼만 지원합니다.</p></div>
+</div>
+<div class="sub-h">기획 배경</div>
+<p class="lead">수요는 있는데, <span class="warn">거래로 이어지지 않는다</span></p>
+<div class="flow">
+<div class="card risk"><span class="tag o">문제 1</span><h3>배너는 노출에서 끝난다</h3><p>노출은 쌓여도 그 노출이 <b>거래로 이어졌는지</b> 확인하기 어렵습니다.</p></div>
+<div class="card risk"><span class="tag o">문제 2</span><h3>이벤트 때 매물이 부족하다</h3><p>신작 오픈·서버 이전 때 수요는 몰리지만 <b>매물이 없어</b> 거래가 성사되지 않습니다.</p></div>
+<div class="arrow">→</div>
+<div class="card key"><span class="tag">해결</span><h3>거래 과정을 방송으로</h3><p>BJ가 매니아에서 <b>직접 매물을 찾고 사는 모습</b>을 보여주고, 이벤트 기간 <b>판매수수료 할인</b>으로 매물을 모읍니다.</p></div>
+</div>
+<div class="banner">러브하우스 = <span class="hl">사연 → 매니아에서 구매 → 당첨자 스펙업</span>을 보여주는 라이브</div>
+
+<div class="sub-h">숫자로 본 세 가지 결정</div>
+<div class="grid g3">
+<div class="card"><div class="big">매달</div><div class="label">MMORPG 신작 출시</div><p>2026년 6~10월, 신작이 매달 나왔습니다.</p><div class="result">→ 게임·BJ 고정하지 않음</div></div>
+<div class="card"><div class="big o">-66.8%</div><div class="label">출시 7일째 시청시간</div><p>대형 신작 시청은 <b>첫 주에 몰립니다</b>.</p><div class="result">→ 라이브는 이벤트 후 1주 안에</div></div>
+<div class="card key"><div class="big">2억 원</div><div class="label">지원금 최대 1,000만 원에 필요한 거래액</div><p>기본 200만 원을 뺀 800만 원을 판매수수료로 채우는 규모입니다.</p><div class="result">→ 지원금은 거래한 만큼만 쌓이게</div></div>
+</div>
+<p class="small" style="margin-top:12px">출처: <a href="https://byline.network/2026/10/26-646/">바이라인네트워크(2026.10)</a>, <a href="https://kocca.kr/global/2026_7+8/sub01_01.html">한국콘텐츠진흥원 글로벌 게임산업 트렌드(2026.7·8)</a> · 2억 원은 평균 실효 수수료 약 4% 기준</p>
+</div>
+</section>
+
+<section class="page" id="compose">
+<div class="page-head"><span class="page-no">02</span><h2>구성</h2></div>
+<div class="page-body">
+<div class="sub-h">한눈에 보는 구조</div>
+<p class="lead">시청자 거래가 늘수록 <span class="hl">당첨자 지원이 커진다</span></p>
+<svg viewBox="0 0 760 416" width="100%" role="img" aria-label="러브하우스 구조도">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8C97AB"/></marker><marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1F5BD6"/></marker></defs>
+<g fill="none" stroke="#8C97AB" stroke-width="1.5">
+<path d="M130 164V96H270" marker-end="url(#ar)"/>
+<path d="M330 132V200H240" marker-end="url(#ar)"/>
+<path d="M420 132V292" marker-end="url(#ar)"/>
+<path d="M630 164V96H490" marker-end="url(#ar)"/>
+<path d="M580 236V320H490" marker-end="url(#ar)"/>
+<path d="M630 236V392H130V236" marker-end="url(#arb)" stroke="#1F5BD6" stroke-width="2"/>
+</g>
+<rect x="20" y="164" width="220" height="72" rx="10" fill="#fff" stroke="#8C97AB" stroke-width="1.5"/>
+<text x="130" y="188" text-anchor="middle" font-size="16" font-weight="700" fill="#14213D">아이템매니아</text>
+<text x="130" y="206" text-anchor="middle" font-size="13" fill="#4A5568">판매수수료 → 게이지 상승</text>
+<text x="130" y="224" text-anchor="middle" font-size="13" fill="#4A5568">게이지만큼 지원금 지급</text>
+<rect x="270" y="60" width="220" height="72" rx="10" fill="#fff" stroke="#8C97AB" stroke-width="1.5"/>
+<text x="380" y="84" text-anchor="middle" font-size="16" font-weight="700" fill="#14213D">BJ 라이브</text>
+<text x="380" y="102" text-anchor="middle" font-size="13" fill="#4A5568">사연 소개 · 공개 추첨</text>
+<text x="380" y="120" text-anchor="middle" font-size="13" fill="#4A5568">매니아에서 매물 구매</text>
+<rect x="520" y="164" width="220" height="72" rx="10" fill="#fff" stroke="#8C97AB" stroke-width="1.5"/>
+<text x="630" y="188" text-anchor="middle" font-size="16" font-weight="700" fill="#14213D">시청자</text>
+<text x="630" y="206" text-anchor="middle" font-size="13" fill="#4A5568">매니아 로그인 응모</text>
+<text x="630" y="224" text-anchor="middle" font-size="13" fill="#4A5568">해당 게임 거래</text>
+<rect x="270" y="292" width="220" height="56" rx="10" fill="#EAF1FE" stroke="#1F5BD6" stroke-width="2.5"/>
+<text x="380" y="316" text-anchor="middle" font-size="16" font-weight="700" fill="#14213D">당첨자</text>
+<text x="380" y="336" text-anchor="middle" font-size="13" fill="#14213D">필요 아이템 지원</text>
+<text x="200" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#1F5BD6">① 지원금</text>
+<text x="285" y="222" text-anchor="middle" font-size="13" fill="#4A5568">② 매물 구매</text>
+<text x="430" y="262" font-size="13" fill="#4A5568">③ 아이템 전달</text>
+<text x="560" y="86" text-anchor="middle" font-size="13" fill="#4A5568">시청 · 응모 안내</text>
+<text x="380" y="382" text-anchor="middle" font-size="13" font-weight="700" fill="#1F5BD6">④ 응모 · 거래 → 판매수수료 발생 → 게이지 상승</text>
+<text x="535" y="312" text-anchor="middle" font-size="13" fill="#4A5568">추첨 1명</text>
+</svg>
+
+<div class="sub-h">참여 방법 (시청자 기준)</div>
+<div class="grid g4">
+<div class="card"><div class="num">1</div><h3>방송 보고 들어오기</h3><p>방송 화면 QR·링크, 또는 매니아에서 <b>전용 키워드 검색</b></p></div>
+<div class="card"><div class="num">2</div><h3>로그인 응모</h3><p>해당 게임 서버·캐릭터명 + <b>사연 한두 줄</b>(방송 소개용, 당첨과 무관)</p><span class="tag g" style="margin-top:10px;margin-bottom:0">응모 감사: 거래할인쿠폰(7일)</span></div>
+<div class="card key"><div class="num">3</div><h3>거래하면 응모권 +1</h3><p>해당 게임 <b>거래 완료</b> 1건당 1장, <b>최대 5장</b>. 사도 팔아도 인정</p></div>
+<div class="card"><div class="num">4</div><h3>라이브 공개 추첨</h3><p>당첨되면 BJ가 매니아에서 산 아이템을 <b>인게임으로 전달</b></p></div>
+</div>
+<div class="banner">시청자 거래가 늘수록 → <span class="hl">리모델링 예산 게이지</span>가 올라가 당첨 지원이 커집니다</div>
+<div class="sub-h">BJ 참여 조건</div>
+<div class="grid g2">
+<div class="card key"><span class="tag">BJ가 받는 것</span>
+<ul class="check">
+<li><b>당첨자 지원금</b> 기본 200만 원 보장 + 응모자 거래 수수료만큼 추가(최대 1,000만 원)</li>
+<li><b>편집비 실비</b> 지원(상한 내, 세금계산서·3.3% 정산)</li>
+<li>혈원·시청자 리워드 콘텐츠와 롱폼·쇼츠 소재</li>
+</ul></div>
+<div class="card"><span class="tag n">BJ가 하는 것</span>
+<ul class="check">
+<li>라이브 1회: 사연 소개, 공개 추첨, 매니아 매물 검색·구매 송출</li>
+<li>롱폼 1편·쇼츠 1편 업로드(D+7 이내)</li>
+<li>'유료광고' 표기, 콘텐츠 2차 활용 기본 3개월</li>
+</ul></div>
+</div>
+<p class="small" style="margin-top:10px">지원금은 당첨자 아이템 구매용이며, BJ 출연료 지급 여부는 협의 사항입니다.</p>
+<div class="sub-h">응모를 거래로 바꾸는 세 가지 장치</div>
+<div class="grid g3">
+<div class="card"><span class="tag g">응모자 전원</span><h3>응모 감사 거래할인쿠폰</h3><p>응모하면 <b>7일 안에 쓰는</b> 거래할인쿠폰 지급</p><div class="result">허수 응모라도 거래로 연결</div></div>
+<div class="card key"><span class="tag">구매자·판매자</span><h3>거래 완료 응모권</h3><p>기본 1장 + 기간 내 해당 게임 <b>거래 완료 1건당 1장</b> (최대 5장). 등록만으로는 지급하지 않음</p><div class="result">응모자의 실제 거래 유도</div></div>
+<div class="card risk"><span class="tag o">부정 응모 방지</span><h3>허위 매물·자기 거래 차단</h3><p>최소 거래액 이상만 인정 · 같은 상대와는 1건만 · 취소·환불 시 회수 · <b>후보 5명은 거래 내역 검증</b></p><div class="result o">이상 거래는 후보 제외</div></div>
+</div>
+<p class="small" style="margin-top:10px">매물 확보는 이벤트 기간 판매수수료 할인이 맡습니다. 쿠폰 금액·최소 거래액은 게이지 최대치까지 필요한 거래액과 함께 사업전략실과 확정합니다.</p>
+</div>
+</section>
+
+<section class="page" id="operate">
+<div class="page-head"><span class="page-no">03</span><h2>운영</h2></div>
+<div class="page-body">
+<div class="sub-h">게임·BJ 선정 기준</div>
+<p class="lead">게임과 BJ는 <span class="hl">매달 같은 기준으로</span> 고른다</p>
+<p style="font-size:14px;margin-bottom:12px"><b>대상 이벤트</b> &nbsp;<span class="tag" style="margin:0 4px">신작 오픈</span><span class="tag" style="margin:0 4px">서버 이전·통합</span><span class="tag" style="margin:0 4px">대형 업데이트·신규 서버</span></p>
+<div class="grid g2">
+<div class="card"><h3>게임 선정 (필수 3 + 가점 2)</h3>
+<ul class="check">
+<li><span class="pill req">필수</span>이벤트 일정이 게임사 공지로 <b>D-14 이전 확정</b></li>
+<li><span class="pill req">필수</span>매니아 내 거래 수요 신호: 최근 4주 거래 증가, 신작은 사전 매물·문의</li>
+<li><span class="pill req">필수</span>해당 게임 운영정책상 <b>현금거래 방송 제재 위험</b> 확인</li>
+<li><span class="pill pt">가점</span>구매 요청 대비 매물 부족 (수수료 할인으로 확보할 여지)</li>
+<li><span class="pill pt">가점</span>흥행 지표: 모바일은 앱마켓 순위, PC는 PC방 순위·동접</li>
+</ul>
+<p class="small" style="margin-top:8px">필수 충족 후보가 여럿이면 가점순, 없으면 기존 인기 게임 대형 업데이트로 대체하거나 그 달은 쉼</p></div>
+<div class="card"><h3>BJ 선정 (지표 비교)</h3>
+<ul class="check">
+<li>최근 4주 <b>해당 게임 방송 비중</b></li>
+<li>평균 시청자 (통계 사이트, 플랫폼 무관)</li>
+<li>유튜브 최근 10편 평균 조회수</li>
+<li>매니아 배너광고 <b>계약 이행률</b></li>
+<li>경쟁 플랫폼(바로템 등) 노출 여부</li>
+</ul></div>
+</div>
+
+<div class="sub-h">당첨 방식</div>
+<p class="lead">후보는 매니아가 무작위로, <span class="hl">1명은 라이브에서 공개 추첨</span></p>
+<div class="grid g5">
+<div class="card"><span class="tag n">시청자</span><h3>로그인 응모</h3><p>D-7 ~ D-1</p></div>
+<div class="card"><span class="tag">매니아</span><h3>후보 5명 추출</h3><p>D-1 · 응모권 가중 무작위 · 거래 내역 검증</p></div>
+<div class="card key"><span class="tag o">BJ</span><h3>공개 추첨</h3><p>D0 라이브 · 후보 사연 소개</p></div>
+<div class="card"><span class="tag">매니아</span><h3>캐릭터 확인</h3><p>방송 직후</p></div>
+<div class="card"><span class="tag o">BJ</span><h3>아이템 전달</h3><p>인게임</p></div>
+</div>
+<table style="margin-top:16px">
+<tr><th>대안</th><th>짜고 치기 차단</th><th>방송 콘텐츠</th><th>판단</th></tr>
+<tr><td><b>매니아 후보 선정 + 라이브 공개 추첨</b></td><td>○ BJ가 후보를 못 고름</td><td>○ 추첨·사연이 코너</td><td><span class="hl">채택</span></td></tr>
+<tr><td>매니아 비공개 추첨</td><td>○</td><td>× 당첨 과정이 안 보임</td><td>제외</td></tr>
+<tr><td>BJ 선정</td><td>× 혈원 지정 가능</td><td>○</td><td>제외</td></tr>
+<tr><td>시청자 투표</td><td>△ 큰 혈맹이 표를 몰 수 있음</td><td>○</td><td>제외</td></tr>
+</table>
+<p class="small" style="margin-top:10px">제외 대상: BJ·매니저, BJ가 제출한 혈맹 운영진 명단, 직전 회차 당첨자, 중복 계정 · 사연은 방송 소개용이며 당첨 기준이 아님</p>
+
+<div class="sub-h">트래픽 측정</div>
+<p class="lead">접수 폼 대신, <span class="hl">세 갈래로 유입을 잡는다</span></p>
+<div class="grid g3">
+<div class="card key"><span class="tag">채택</span><h3>전용 랜딩 + QR·UTM</h3><p>방송발 방문 수를 <b>BJ·회차별로</b> 비교</p></div>
+<div class="card key"><span class="tag">채택</span><h3>로그인 응모 버튼</h3><p>응모 수와 그중 <b>신규가입 수</b></p></div>
+<div class="card key"><span class="tag">채택</span><h3>방송 전용 검색 키워드</h3><p>QR 없이 <b>직접 검색해 온 유입</b>을 검색 로그로 집계</p></div>
+</div>
+<div class="grid g2" style="margin-top:12px">
+<div class="card muted"><span class="tag o">협의 후 결정</span><h3>방송 전용 할인 코드</h3><p>방송발 매물 등록·거래를 바로 측정할 수 있으나 개발 필요</p></div>
+<div class="card muted"><span class="tag n">미채택</span><h3>사연 접수 폼 단독</h3><p>입력 부담으로 참여가 줄어듦. 사연은 응모 시 한두 줄로 받음</p></div>
+</div>
+<div class="sub-h">리스크와 대응</div>
+<table>
+<tr><th style="width:34%">리스크</th><th>대응</th></tr>
+<tr><td><b>광고 표기 누락</b> (뒷광고 규율 대상)</td><td>라이브 화면·영상 제목·고정댓글 '유료광고' 표기를 <b>계약 조건</b>으로</td></tr>
+<tr><td><b>현금거래 송출 제재</b> (게임 약관상 현금거래·계정 양도 금지)</td><td>계정 거래 제외·<b>아이템만 지원</b>, 화면에 캐릭터명·서버 비노출, 회차마다 운영정책 확인(선정 필수 조건)</td></tr>
+<tr><td><b>작업장 매물</b></td><td>BJ가 살 수 있는 매물의 판매자 조건을 운영팀과 확정</td></tr>
+<tr><td><b>자전거래</b> (지원금 현금화)</td><td>구매 내역·판매자 사후 대조, 적발 시 <b>지원금 환수</b> 조항</td></tr>
+<tr><td><b>허위 매물·자기 거래 응모</b></td><td>거래 완료만 인정, 최소 거래액, 같은 상대 1건, <b>후보 5명 거래 검증</b></td></tr>
+<tr><td><b>게이지 부풀리기</b></td><td>지원금 ≤ 실제 수수료라 <b>회사 손실 없음</b>. 같은 당사자 간 반복 거래는 집계 제외</td></tr>
+<tr><td><b>고액 결제 연출 논란</b> (<a href="https://v.daum.net/v/20260627110202169">2026.6 업계 사례</a>)</td><td>총액보다 <b>사연과 매물 검색 과정</b> 중심으로 진행</td></tr>
+<tr><td><b>경품 세금·지원금 회계</b></td><td>당첨자 제세공과금 부담 주체·고지 문구, 지원금 계정 처리를 <b>재무팀과 확정</b></td></tr>
+</table>
+</div>
+</section>
+
+<section class="page" id="budget">
+<div class="page-head"><span class="page-no">04</span><h2>예산 · 성과</h2></div>
+<div class="page-body">
+<div class="sub-h">리모델링 예산 게이지</div>
+<p class="lead">기본 200만 원에, <span class="hl">응모자들이 거래해서 매니아가 번 수수료만큼</span> 더 얹어 준다</p>
+<p style="font-size:14px;color:var(--body);margin:-8px 0 12px">예) 응모 기간 응모자 거래 수수료가 150만 원 → 지원금 200만 + 150만 = <b>350만 원</b> · 게이지가 다 차면 최대 1,000만 원</p>
+<div class="gline">
+<div class="gseg base" style="width:20%"><b>200만</b><span>기본(보장)</span></div>
+<div class="gseg match" style="width:80%"><b>+ 최대 800만</b><span>응모자 거래로 번 수수료만큼 쌓임</span></div>
+</div>
+<div class="gscale"><span>0</span><span style="left:20%">200만</span><span style="left:100%">1,000만</span></div>
+
+<ul class="notes">
+<li><b>회사 부담은 기본 200만 원뿐</b> · 나머지는 응모자 거래로 들어온 수수료 안에서만 나갑니다.</li>
+<li><b>최대치까지 필요한 거래</b> · 추가 800만 원 ÷ 실효 수수료 약 4% = 거래 약 2억 원</li>
+<li><b>회차마다 잴 것</b> · 응모자 수, 응모자 1인당 기간 거래액, 게이지가 찬 금액 → 판정과 다음 회차 게임 선정에 씁니다.</li>
+<li><b>기준은 실제 판매수수료</b> · 할인쿠폰이 쓰이면 실효율이 내려가므로 거래액이 아닌 수수료 금액으로 집계합니다.</li>
+<li><b>집계·노출</b> · 1차는 D-7~라이브 1시간 전 수동 집계 후 방송에서 공지, 2차부터 방송 화면 실시간 게이지.</li>
+</ul>
+<p class="small" style="margin-top:10px">집계 대상: 응모 계정이 판매자 또는 구매자인 해당 게임 거래(같은 거래는 1회) · 판매수수료: 판매자만 부담, 1,000원 초과 5%, 106만 원 이상 53,000원 고정</p>
+
+<div class="sub-h">성과 측정</div>
+<p class="lead">사내 데이터로 측정하고, <span class="hl">배너광고와 비교</span>한다</p>
+<div class="grid g5">
+<div class="card"><span class="tag n">노출</span><p>라이브 평균 시청자, 영상 조회수(D+14)</p></div>
+<div class="card"><span class="tag n">유입</span><p>랜딩 방문(QR·UTM + 검색 키워드)</p></div>
+<div class="card"><span class="tag n">행동</span><p>응모 수, 그중 <b>신규가입</b></p></div>
+<div class="card"><span class="tag n">거래</span><p>해당 게임 거래건수·거래액·신규 매물 (전 2주 vs 후 2주), <b>응모자 1인당 거래액</b></p></div>
+<div class="card key"><span class="tag">손익</span><p>판매수수료 수입 − (지원금 + 편집비 + 쿠폰)</p></div>
+</div>
+<div class="grid g3" style="margin-top:12px">
+<div class="card ok"><span class="tag g">확대</span><h3>① 가입당 비용 ≤ 배너광고<br>② 해당 게임 거래 증가</h3><p>둘 다 충족 → 다음 회차 진행, BJ·게임 추가</p></div>
+<div class="card"><span class="tag n">유지</span><h3>①·② 중 하나만 충족</h3><p>같은 규모로 다음 회차 재시도</p></div>
+<div class="card risk"><span class="tag o">중단</span><h3>둘 다 미충족이 2회차 연속</h3><p>프로그램 종료</p></div>
+</div>
+<p class="small" style="margin-top:10px">기준선: 기존 유튜버 배너광고 가입당 비용 <b>[실측값 기입]</b></p>
+
+</div>
+</section>
+
+<section class="page" id="check">
+<div class="page-head"><span class="page-no">05</span><h2>일정 · 확인</h2></div>
+<div class="page-body">
+<div class="sub-h">운영 일정</div>
+<p class="lead">매달 1회차, <span class="hl">회차당 4주</span></p>
+<div class="sched">
+<div class="card"><span class="tag n">D-14 ~ D-8</span><h3>준비</h3><p>게임·BJ 선정·확정 공유<br>계약·랜딩·키워드 준비<br>혈맹 운영진 명단 수령</p></div>
+<div class="card"><span class="tag n">D-7 ~ D-1</span><h3>응모·게이지</h3><p>수수료 할인 공지<br>응모·거래 집계<br>D-1 후보 5명 추출</p></div>
+<div class="card key"><span class="tag">D0 ~ D+7</span><h3>라이브·영상</h3><p>게이지 마감·지원금 확정<br>공개 추첨·구매·전달<br>롱폼·쇼츠 업로드</p></div>
+<div class="card"><span class="tag n">D+8 ~ D+14</span><h3>판정</h3><p>성과 리포트<br>확대·유지·중단 판정<br>편집비 정산</p></div>
+<div class="note">1차 판정 결과로 2차 게임·BJ 확정 (같은 주) →</div>
+<div class="card muted next"><span class="tag n">다음 달</span><h3>2차 준비</h3></div>
+</div>
+<p class="small" style="margin-top:12px">1차는 수작업 운영(응모 폼·D-1 수동 집계·게이지는 방송 중 공지), 2차부터 랜딩·실시간 게이지 개발 적용</p>
+<div class="sub-h">확인 필요 사항</div>
+<p class="lead"><span class="hl">1~3차(3개월) 일괄 승인</span>, 회차별로는 게임·BJ만 바꿔 공유</p>
+<p style="font-size:14px;color:var(--body);margin:-8px 0 8px">예산 상한과 운영 방식이 그대로면 별도 기안 없이 <b>회차 확정 공유</b>(게임·BJ·일정 1장)로 진행합니다. 3차 판정 후 연장 여부를 다시 보고합니다.</p>
+<p class="chk-title">결재 확인</p>
+<ul class="chk">
+<li><label><input type="checkbox"> 운영 구조 (매달 1회차·4주, 1~3차)</label></li>
+<li><label><input type="checkbox"> 회차별 별도 기안 없이 확정 공유로 진행</label></li>
+<li><label><input type="checkbox"> 회차 지원금 최대 1,000만 원 (기본 200만 + 거래 수수료만큼)</label></li>
+<li><label><input type="checkbox"> 성과 판정 기준</label></li>
+</ul>
+<p class="chk-title">협의 필요</p>
+<ul class="chk">
+<li><label><input type="checkbox"> 쿠폰·최소 거래액·수수료 할인 (사업전략실)</label></li>
+<li><label><input type="checkbox"> 경품 세금·지원금 회계 처리 (재무팀)</label></li>
+<li><label><input type="checkbox"> BJ 출연료 지급 여부·편집비 상한</label></li>
+<li><label><input type="checkbox"> 랜딩·게이지·할인 코드 개발 (2차부터)</label></li>
+<li><label><input type="checkbox"> 매물 판매자 조건 (운영팀)</label></li>
+</ul>
+</div>
+</section>
+
+<div class="pager"><button type="button" id="prev">← 이전</button><span id="pos"></span><button type="button" id="next">다음 →</button></div>
+<footer class="doc-foot">(주)아이엠아이 마케팅팀 · 기안 강은혜</footer>
+</div>
+<script>
+(function(){var ids=["summary", "compose", "operate", "budget", "check"];var pages=document.querySelectorAll(".page"),tabs=document.querySelectorAll(".tabs a"),cur=0;function show(id){var i=ids.indexOf(id);if(i<0)i=0;cur=i;pages.forEach(function(p){p.classList.toggle("active",p.id===ids[i]);});tabs.forEach(function(t){t.classList.toggle("on",t.dataset.tab===ids[i]);});document.getElementById("pos").textContent=(i+1)+" / "+ids.length;document.getElementById("prev").disabled=i===0;document.getElementById("next").disabled=i===ids.length-1;}
+function go(i){location.hash=ids[i];}
+window.addEventListener("hashchange",function(){show(location.hash.slice(1));window.scrollTo(0,0);});document.getElementById("prev").onclick=function(){if(cur>0)go(cur-1);};document.getElementById("next").onclick=function(){if(cur<ids.length-1)go(cur+1);};show(location.hash.slice(1));})();
+</script>
+</body>
+</html>
